@@ -40,16 +40,22 @@ FOP Hackathon 2026 / WIX1002 Group Project (Group 6, OCC 2): a Java console appl
    If the key or internet is missing, the AI feature shows a fallback message and the rest of the program keeps working.
 
 ## How to compile and run
-Run everything from the project root so the program finds `config.txt` and the `data/` folder.
+Run everything from the project root (the `Ctrl-V-Win` folder, the one with `data/` inside) so the program finds `config.txt` and the `data/` folder.
+
+Compile (this one long command handles the source subfolders with spaces in their names):
 
 ```
-javac -d out src/*.java
-java -cp out Main
+powershell -Command "javac -d out (Get-ChildItem -Recurse -Filter *.java src | ForEach-Object { $_.FullName })"
 ```
 
-(TODO: update these commands if the team moves the classes into packages.)
+Then run one of the two versions:
 
-Or open the project in NetBeans (or another IDE), set `Main` as the main class and press Run.
+```
+java -cp out WalletGUI    (GUI version - recommended)
+java -cp out Main         (console version)
+```
+
+Or open the project in NetBeans (or another IDE), set `WalletGUI` as the main class and press Run.
 
 ## Sample logins (fake data)
 The `data/` folder comes with sample accounts so you can try the program straight away. All names, IDs and PINs are made up.
@@ -101,6 +107,7 @@ See `PROJECT_STRUCTURE.md` for what each part of the code does.
 - **Storage:** `FileManager`, `ReportGenerator`
 - **AI:** `AIHelper`, `AILogger`, `SpendingAdvisor`
 - **Interface:** `Main`, `StudentMenu`, `MerchantMenu`, `AdminMenu`, `InputValidator`
+- **GUI:** `WalletGUI` (entry point), `LoginFrame`, `DashboardFrame`, `StudentFrame`, `MerchantFrame`, `AdminFrame`, `WalletService`, plus shared helpers (`Theme`, `Widgets`, `Tables`, `Charts`, `Icons`, `Dialogs`)
 
 `Account` is the abstract parent class. `StudentAccount` and `MerchantAccount` override `pay()`, `calculateFee()` and `toFileString()` to behave differently.
 
